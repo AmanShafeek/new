@@ -1,0 +1,46 @@
+﻿app/(app)/(tabs)/_layout.tsx(2,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+app/(app)/(tabs)/billing.tsx(1,8): error TS2613: Module '"D:/PantherPOS/apps/pantherpos-mobile/src/screens/BillingScreen"' has no default export. Did you mean to use 'import { BillingScreen } from "D:/PantherPOS/apps/pantherpos-mobile/src/screens/BillingScreen"' instead?
+app/(app)/(tabs)/customers.tsx(1,8): error TS2613: Module '"D:/PantherPOS/apps/pantherpos-mobile/src/screens/CustomersScreen"' has no default export. Did you mean to use 'import { CustomersScreen } from "D:/PantherPOS/apps/pantherpos-mobile/src/screens/CustomersScreen"' instead?
+app/(app)/(tabs)/index.tsx(1,8): error TS2613: Module '"D:/PantherPOS/apps/pantherpos-mobile/src/screens/HomeScreen"' has no default export. Did you mean to use 'import { HomeScreen } from "D:/PantherPOS/apps/pantherpos-mobile/src/screens/HomeScreen"' instead?
+app/(app)/(tabs)/products.tsx(1,8): error TS2613: Module '"D:/PantherPOS/apps/pantherpos-mobile/src/screens/ProductsScreen"' has no default export. Did you mean to use 'import { ProductsScreen } from "D:/PantherPOS/apps/pantherpos-mobile/src/screens/ProductsScreen"' instead?
+app/(auth)/connect.tsx(9,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+app/(auth)/connect.tsx(122,33): error TS2322: Type '{ label: string; onPress: () => Promise<void>; disabled: boolean; loading: boolean; variant: "primary"; size: string; }' is not assignable to type 'IntrinsicAttributes & { title?: string | undefined; onPress: () => void; disabled?: boolean | undefined; loading?: boolean | undefined; variant?: Variant | undefined; className?: string | undefined; textClassName?: string | undefined; children?: ReactNode; icon?: ReactNode; }'.
+  Property 'label' does not exist on type 'IntrinsicAttributes & { title?: string | undefined; onPress: () => void; disabled?: boolean | undefined; loading?: boolean | undefined; variant?: Variant | undefined; className?: string | undefined; textClassName?: string | undefined; children?: ReactNode; icon?: ReactNode; }'.
+app/(auth)/login.tsx(11,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+app/(auth)/login.tsx(118,29): error TS2322: Type '{ label: string; onPress: () => Promise<void>; disabled: boolean; loading: boolean; variant: "primary"; size: string; }' is not assignable to type 'IntrinsicAttributes & { title?: string | undefined; onPress: () => void; disabled?: boolean | undefined; loading?: boolean | undefined; variant?: Variant | undefined; className?: string | undefined; textClassName?: string | undefined; children?: ReactNode; icon?: ReactNode; }'.
+  Property 'label' does not exist on type 'IntrinsicAttributes & { title?: string | undefined; onPress: () => void; disabled?: boolean | undefined; loading?: boolean | undefined; variant?: Variant | undefined; className?: string | undefined; textClassName?: string | undefined; children?: ReactNode; icon?: ReactNode; }'.
+src/components/QRScanner.tsx(4,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/AccountingScreen.tsx(10,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/AIAssistScreen.tsx(13,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/BarcodesScreen.tsx(9,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/BillingScreen.tsx(17,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/BillingScreen.tsx(485,50): error TS7006: Parameter 'val' implicitly has an 'any' type.
+src/screens/BillingScreen.tsx(486,50): error TS7006: Parameter 'val' implicitly has an 'any' type.
+src/screens/BillingScreen.tsx(498,45): error TS7006: Parameter 'val' implicitly has an 'any' type.
+src/screens/CashManagementScreen.tsx(12,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/ChartOfAccountsScreen.tsx(9,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/ConnectScreen.tsx(11,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/CustomersScreen.tsx(27,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/EndOfDayScreen.tsx(10,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/EstimatesScreen.tsx(12,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/HomeScreen.tsx(6,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/LoginScreen.tsx(14,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/MarketingScreen.tsx(8,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/MobileConnectScreen.tsx(10,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/NotificationsScreen.tsx(7,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/ProductsScreen.tsx(23,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/ProductsScreen.tsx(163,34): error TS2339: Property 'documentDirectory' does not exist on type 'typeof import("D:/PantherPOS/apps/pantherpos-mobile/node_modules/expo-file-system/build/index")'.
+src/screens/PromotionsScreen.tsx(10,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/PurchaseOrdersScreen.tsx(23,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/ReportsScreen.tsx(20,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/SalesHistoryScreen.tsx(24,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/StaffScreen.tsx(11,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/StocktakeScreen.tsx(23,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/SuppliersScreen.tsx(14,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/TasksScreen.tsx(19,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/screens/TrialBalanceScreen.tsx(8,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/ui/ActionMenu.tsx(2,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/ui/FilterOption.tsx(2,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/ui/KPICard.tsx(4,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/ui/Sidebar.tsx(11,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
+src/ui/Toast.tsx(4,26): error TS2307: Cannot find module '@expo/vector-icons' or its corresponding type declarations.
