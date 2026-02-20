@@ -12,6 +12,8 @@ import { Smartphone, Monitor } from 'lucide-react';
 import { cn } from '../utils/cn';
 import { permissionsService } from '../services/permissionsService';
 import { ManagerPinModal } from '../components/ManagerPinModal';
+import { QRCodeCanvas } from 'qrcode.react';
+import { Info, Wifi } from 'lucide-react';
 
 export default function Settings() {
     const { isTouchMode, setTouchMode } = useUI();
@@ -21,7 +23,7 @@ export default function Settings() {
     const [isPinOpen, setIsPinOpen] = useState(false);
 
     const [settings, setSettings] = useState<AppSettings | null>(null);
-    const [activeTab, setActiveTab] = useState<'GENERAL' | 'TAXES' | 'RECEIPT' | 'DATA'>('GENERAL');
+    const [activeTab, setActiveTab] = useState<'GENERAL' | 'TAXES' | 'RECEIPT' | 'DATA' | 'MOBILE'>('GENERAL');
     const [taxRates, setTaxRates] = useState<any[]>([]);
     const [isTaxModalOpen, setIsTaxModalOpen] = useState(false);
     const [editingTax, setEditingTax] = useState<any>(null);
@@ -30,6 +32,16 @@ export default function Settings() {
 
     const loadSettings = async () => { setSettings(await settingsService.getSettings()); };
     const loadTaxRates = async () => { setTaxRates(await settingsService.getTaxRates()); };
+
+    const [hubStatus, setHubStatus] = useState<any>(null);
+    useEffect(() => {
+        if (activeTab === 'MOBILE') {
+            fetch('http://localhost:3000/api/status')
+                .then(r => r.json())
+                .then(setHubStatus)
+                .catch(console.error);
+        }
+    }, [activeTab]);
 
     const canEdit = canManageSettings || overrideGranted;
 
@@ -124,6 +136,7 @@ export default function Settings() {
                         { id: 'GENERAL', label: 'Store General', icon: Store },
                         { id: 'TAXES', label: 'Tax Rules', icon: Percent },
                         { id: 'RECEIPT', label: 'Receipt Template', icon: Receipt },
+                        { id: 'MOBILE', label: 'Mobile Connect', icon: Smartphone },
                         { id: 'DATA', label: 'Backup & Data', icon: Database },
                     ].map(tab => (
                         <button
@@ -371,6 +384,116 @@ export default function Settings() {
                                         Printer detection is handled automatically. Adjust detailed peripheral settings in the <span className="text-primary font-bold">Hardware</span> tab for advanced routing.
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* MOBILE CONNECT SETTINGS */}
+                    {activeTab === 'MOBILE' && (
+                        <div className="max-w-3xl flex flex-col gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                            <div className="flex justify-between items-start border-b border-border/50 pb-6">
+                                <div>
+                                    <h2 className="text-lg font-black text-foreground uppercase tracking-tight">Mobile Setup</h2>
+                                    <p className="text-xs text-muted-foreground font-medium mt-1">Connect your mobile devices to this terminal</p>
+                                </div>
+                                <div className="flex items-center gap-2 px-4 py-2 bg-emerald-500/10 text-emerald-500 rounded-lg border border-emerald-500/20 shadow-inner">
+                                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+                                    <span className="text-[10px] font-black uppercase tracking-widest">Hub Online</span>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                {/* QR Code Card */}
+                                <div className="bg-white p-8 rounded-3xl border border-border shadow-2xl flex flex-col items-center justify-center text-center">
+                                    <div className="mb-6 p-4 bg-muted/5 rounded-2xl border-4 border-muted/20">
+                                        {hubStatus ? (
+                                            <QRCodeCanvas
+                                                value={JSON.stringify({
+                                                    ip: hubStatus.ip,
+                                                    port: hubStatus.port,
+                                                    apiKey: hubStatus.apiKey
+                                                })}
+                                                size={220}
+                                                level={"H"}
+                                                includeMargin={true}
+                                            />
+                                        ) : (
+                                            <div className="w-56 h-56 flex items-center justify-center text-muted-foreground/30">
+                                                <RefreshCw className="animate-spin" size={48} />
+                                            </div>
+                                        )}
+                                    </div>
+                                    <h3 className="font-black text-slate-900 uppercase tracking-widest text-sm mb-2">Scan with Mobile App</h3>
+                                    <p className="text-[10px] text-slate-500 font-bold max-w-[200px] leading-relaxed">
+                                        Open PantherPOS on your phone and scan this code to pair instantly.
+                                    </p>
+                                </div>
+
+                                {/* Connection Details */}
+                                <div className="space-y-6">
+                                    <div className="p-6 bg-surface rounded-2xl border border-border shadow-sm">
+                                        <div className="flex items-center gap-3 mb-4">
+                                            <Wifi size={18} className="text-primary" />
+                                            <h4 className="text-xs font-black uppercase tracking-widest text-foreground">Active Hub Profile</h4>
+                                        </div>
+                                        <div className="space-y-4">
+                                            <div className="flex justify-between items-center py-2 border-b border-border/50">
+                                                <span className="text-[10px] font-bold text-muted-foreground uppercase">Server IP</span>
+                                                <span className="font-mono text-xs font-black text-primary">{hubStatus?.ip || 'Pending...'}</span>
+                                            </div>
+                                            <div className="flex justify-between items-center py-2 border-b border-border/50">
+                                                <span className="text-[10px] font-bold text-muted-foreground uppercase">Service Port</span>
+                                                <span className="font-mono text-xs font-black text-primary">{hubStatus?.port || '3000'}</span>
+                                            </div>
+                                            <div className="flex justify-between items-center py-2">
+                                                <span className="text-[10px] font-bold text-muted-foreground uppercase">Security Key</span>
+                                                <span className="font-mono text-[10px] font-black text-primary truncate max-w-[120px]">{hubStatus?.apiKey || '********'}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="p-6 bg-primary/5 rounded-2xl border border-primary/10">
+                                        <div className="flex items-start gap-4">
+                                            <div className="p-2 bg-primary/10 rounded-lg text-primary mt-1">
+                                                <Info size={16} />
+                                            </div>
+                                            <div>
+                                                <h4 className="text-[10px] font-black uppercase tracking-widest text-primary mb-1">Network Requirement</h4>
+                                                <p className="text-[10px] font-bold text-muted-foreground leading-relaxed">
+                                                    Ensure your mobile device is connected to the <span className="text-foreground">same Wi-Fi network</span> as this computer.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="p-6 border border-dashed border-border rounded-2xl">
+                                <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-4">Pairing Troubleshooting</h4>
+                                <ul className="space-y-3">
+                                    <li className="flex items-center gap-3 text-xs font-bold text-foreground">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                                        <span>Check if Windows Firewall allows port {hubStatus?.port || '3000'}</span>
+                                    </li>
+                                    <li className="flex items-center gap-3 text-xs font-bold text-foreground">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                                        <span>Ensure Hub is running (Online status shown above)</span>
+                                    </li>
+                                    <li className="flex items-center gap-3 text-xs font-bold text-foreground">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                                        <span>Try entering the IP address manually in the mobile app</span>
+                                    </li>
+                                </ul>
+                                {hubStatus?.all_ips?.length > 1 && (
+                                    <div className="mt-6 p-4 bg-muted/20 rounded-xl border border-border">
+                                        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2">Alternative LAN IPs</p>
+                                        <div className="flex flex-wrap gap-2">
+                                            {hubStatus.all_ips.map((ip: string) => (
+                                                <span key={ip} className="px-2 py-1 bg-muted rounded font-mono text-[10px] text-primary">{ip}</span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
                             </div>
                         </div>
                     )}

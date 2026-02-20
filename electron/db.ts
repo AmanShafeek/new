@@ -604,7 +604,8 @@ export const initDb = async (log: (msg: string) => void = console.log) => {
                     ['gstin', 'XXABCDE1234F1Z5'],
                     ['receipt_header', 'Welcome to PantherPOS'],
                     ['receipt_footer', 'Thank you for your visit!'],
-                    ['logo_path', '']
+                    ['logo_path', ''],
+                    ['api_key', 'panther-default-key']
                 ];
                 for (const [k, v] of keys) {
                     db.run("INSERT INTO store_settings (key, value) VALUES (?, ?)", [k, v]);
